@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-md-4">
+        <div class="card shadow border-0 bg-dark text-white p-4">
+            <h3 class="text-center text-info fw-bold mb-4">🔐 Admin Secure Login</h3>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label text-white-50">Admin Username</label>
+                    <input type="text" name="username" class="form-control bg-secondary text-white border-0" required placeholder="admin">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-white-50">Admin Password</label>
+                    <input type="password" name="password" class="form-control bg-secondary text-white border-0" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-info w-100 fw-bold text-white mt-3 py-2">Dashboard သို့ ဝင်မည်</button>
+            </form>
+        </div>
+        <p class="text-center mt-3"><a href="{{ url_for('index') }}" class="text-muted small">← ဝက်ဘ်ဆိုက်မူလစာမျက်နှာသို့ ပြန်သွားရန်</a></p>
+    </div>
+</div>
+{% endblock %}

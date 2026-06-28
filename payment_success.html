@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center py-5 card shadow p-4 bg-white col-md-6 mx-auto">
+    <h2 class="text-success fw-bold">🎉 ဝယ်ယူမှုအောင်မြင်ပါသည်!</h2>
+    <p class="mt-3"><strong>{{ product.name }}</strong> အား ဝယ်ယူရန် တင်သွင်းမှုကို စစ်ဆေးနေပါသည်။</p>
+    <div class="alert alert-info text-start mt-3">
+        <h6><strong>ဝယ်ယူသူအချက်အလက် (User Info):</strong></h6>
+        <p class="mb-1">နာမည်: {{ user.username }}</p>
+        <p class="mb-1">ဖုန်း: {{ user.phone }}</p>
+        <p class="mb-1">ပို့ဆောင်ရမည့်လိပ်စာ: {{ user.address }}</p>
+    </div>
+    <a href="{{ url_for('index') }}" class="btn btn-primary mt-3">Home စာမျက်နှာသို့ ပြန်သွားရန်</a>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow p-4">
+            <h3 class="mb-4">ဖုန်း / ဝန်ဆောင်မှု အသစ်ထည့်ရန်</h3>
+            
+            <form method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label class="form-label">ဖုန်းနာမည် / Model</label>
+                    <input type="text" name="name" class="form-control" required placeholder="e.g. iPhone 15 Pro Max">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Category (အုပ်စု ရွေးပါ)</label>
+                    <select name="category_id" class="form-select" required>
+                        {% for cat in categories %}
+                        <option value="{{ cat.id }}">{{ cat.name }}</option>
+                        {% else %}
+                        <option value="" disabled>--- ကျေးဇူးပြု၍ Admin Page မှာ Category အရင်ဆောက်ပါ ---</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">ဈေးနှုန်း (MMK)</label>
+                    <input type="number" name="price" class="form-control" required placeholder="e.g. 4500000">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">ဖုန်းပုံ ရွေးချယ်ရန် (သင့် Laptop ထဲမှ ပုံရွေးပါ)</label>
+                    <input type="file" name="image_file" class="form-control" accept="image/*">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">အသေးစိတ်အချက်အလက် (Description)</label>
+                    <textarea name="description" class="form-control" rows="3" placeholder="Storage, Color စတာတွေ ထည့်ရေးရန်..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-success w-100 py-2">လုပ်ငန်းစဉ် အောင်မြင်အောင် လုပ်ဆောင်မည်</button>
+                <a href="{{ url_for('admin_dashboard') }}" class="btn btn-light w-100 mt-2">နောက်သို့ ပြန်သွားရန်</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

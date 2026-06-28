@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow p-4">
+            <h3 class="text-center text-primary mb-4">ငွေပေးချေမှုစနစ် (Checkout)</h3>
+            
+            <div class="alert alert-secondary">
+                <h5><strong>ဝယ်ယူမည့်ပစ္စည်း:</strong> {{ product.name }}</h5>
+                <h5><strong>ကျသင့်ငွေ:</strong> <span class="text-danger fw-bold">{{ product.price }} MMK</span></h5>
+            </div>
+
+            <div class="border p-3 rounded mb-4 bg-white">
+                <p class="mb-1 text-muted"><strong>ကျွန်ုပ်တို့၏ Mobile Wallet များ</strong></p>
+                <div class="d-flex justify-content-between">
+                    <span><strong class="text-info">Kpay:</strong> 09 123456789 (U Kyaw Kyaw)</span>
+                    <span><strong class="text-warning">WavePay:</strong> 09 123456789 (U Kyaw Kyaw)</span>
+                </div>
+                <small class="text-danger">* အထက်ပါ ဖုန်းနံပါတ်သို့ ငွေကြိုတင်လွှဲပေးပါရန်။</small>
+            </div>
+
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">ငွေပေးချေမှုပုံစံ ရွေးချယ်ပါ</label>
+                    <select name="payment_method" class="form-select" required>
+                        <option value="KBZPay">KBZPay</option>
+                        <option value="WaveMoney">WaveMoney</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">သင်၏ Kpay / Wave ဖုန်းနံပါတ်</label>
+                    <input type="text" name="customer_phone" class="form-control" placeholder="09xxxxxxxxx" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Transaction ID (နောက်ဆုံး ဂဏန်း ၆ လုံး သို့မဟုတ် အပြည့်အစုံ)</label>
+                    <input type="text" name="transaction_id" class="form-control" placeholder="ဥပမာ - 20261023..." required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2">ငွေလွှဲခြင်း ပြီးမြောက်ကြောင်း ပေးပို့မည်</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

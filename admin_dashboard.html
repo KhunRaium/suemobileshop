@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Admin Management Dashboard</h2>
+    <a href="{{ url_for('add_product') }}" class="btn btn-primary">+ ဖုန်းအသစ်ထည့်ရန်</a>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm p-3">
+            <h4>Categories (အုပ်စုများ)</h4>
+            <p class="text-muted small">* ပစ္စည်းမထည့်မီ အောက်တွင် Brand အရင်ရိုက်ထည့်ပါ</p>
+            <form action="{{ url_for('add_category') }}" method="POST" class="mb-3">
+                <div class="input-group">
+                    <input type="text" name="category_name" class="form-control" placeholder="ဥပမာ - Apple" required>
+                    <button class="btn btn-success" type="submit">ထည့်ရန်</button>
+                </div>
+            </form>
+            <ul class="list-group">
+                {% for cat in categories %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ cat.name }}
+                    <span class="badge bg-primary rounded-pill">{{ cat.products|length }}</span>
+                </li>
+                {% else %}
+                <li class="list-group-item text-muted text-center">Category မရှိသေးပါ။ အထက်တွင် ရိုက်ထည့်ပါ။</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm p-3">
+            <h4>လက်ရှိရောင်းရန်ရှိသော ဖုန်းများ</h4>
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th>ပုံ</th>
+                            <th>ဖုန်းနာမည်</th>
+                            <th>အမျိုးအစား</th>
+                            <th>ဈေးနှုန်း</th>
+                            <th>အခြေအနေ</th>
+                            <th>လုပ်ဆောင်ချက်</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for prod in products %}
+                        <tr>
+                            <td>
+                                <img src="{{ url_for('static', filename='uploads/' + prod.image_file) }}" width="55" class="img-thumbnail" alt="phone">
+                            </td>
+                            <td>{{ prod.name }}</td>
+                            <td><span class="badge bg-secondary">{{ prod.category.name }}</span></td>
+                            <td>{{ prod.price }} MMK</td>
+                            <td>
+                                {% if prod.is_soldout %}
+                                <span class="badge bg-danger">Sold Out</span>
+                                {% else %}
+                                <span class="badge bg-success">In Stock</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{{ url_for('toggle_soldout', product_id=prod.id) }}" class="btn btn-sm btn-warning">
+                                    {% if prod.is_soldout %} ရောင်းရန်ရှိ ပြောင်းရန် {% else %} Soldout ပြောင်းရန် {% endif %}
+                                </a>
+                                <a href="{{ url_for('checkout', product_id=prod.id) }}" class="btn btn-sm btn-info text-white">Buy Page</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">ဖုန်းစာရင်း မရှိသေးပါ။ ဖုန်းအသစ်ထည့်ရန် ခလုတ်ကို နှိပ်ပါ။</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<hr class="my-5">
+
+<div class="card shadow-sm p-3 mb-5">
+    <h4 class="text-primary fw-bold">📦 ဖုန်းဝယ်ယူထားမှုများနှင့် ဝယ်သူများ၏ Info အပြည့်အစုံ</h4>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ဝယ်ယူသည့်ဖုန်း</th>
+                    <th>ဝယ်သူနာမည်</th>
+                    <th>ဆက်သွယ်ရန်ဖုန်း</th>
+                    <th>ပို့ရမည့်လိပ်စာ</th>
+                    <th>ငွေပေးချေမှုပုံစံ</th>
+                    <th>လွှဲသည့်ဖုန်း/TxID</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td><strong>{{ order.product.name }}</strong></td>
+                    <td>{{ order.user.username }} ({{ order.user.email }})</td>
+                    <td>{{ order.user.phone }}</td>
+                    <td>{{ order.user.address }}</td>
+                    <td><span class="badge bg-info">{{ order.payment_method }}</span></td>
+                    <td>Phone: {{ order.customer_phone }} <br> <small class="text-muted">ID: {{ order.transaction_id }}</small></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center text-muted">ဝယ်ယူထားသည့် စာရင်းမရှိသေးပါ။</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card shadow-sm p-3">
+    <h4 class="text-danger fw-bold">🛠️ လက်ခံရရှိထားသော ဖုန်းပြင်ဖောင်များ</h4>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-secondary">
+                <tr>
+                    <th>လာပြင်သူ</th>
+                    <th>Phone Model</th>
+                    <th>ပျက်စီးရသည့်အကြောင်းရင်း</th>
+                    <th>အခြေအနေ</th>
+                    <th>ပြင်ဆင်ခ သတ်မှတ်ရန် (Reply)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for service in services %}
+                <tr>
+                    <td>{{ service.user.username }}<br><small>{{ service.user.phone }}</small></td>
+                    <td><strong>{{ service.phone_model }}</strong></td>
+                    <td><span class="text-danger">{{ service.issue_description }}</span></td>
+                    <td>
+                        {% if service.status == 'Replied' %}
+                        <span class="badge bg-success">Replied ({{ service.estimated_cost }} MMK)</span>
+                        {% else %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <form action="{{ url_for('reply_service', service_id=service.id) }}" method="POST" class="row g-2">
+                            <div class="col-auto">
+                                <input type="number" name="estimated_cost" class="form-control form-control-sm" placeholder="ပြင်ဆင်ခ (MMK)" value="{{ service.estimated_cost }}" required>
+                            </div>
+                            <div class="col-auto">
+                                <input type="text" name="admin_note" class="form-control form-control-sm" placeholder="မှတ်ချက်" value="{{ service.admin_note if service.admin_note else '' }}">
+                            </div>
+                            <div class="col-auto">
+                                <button type="submit" class="btn btn-sm btn-dark">Reply ပို့မည်</button>
+                            </div>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-center text-muted">ဖုန်းပြင်ဆင်ခွင့်တောင်းလွှာ မရှိသေးပါ။</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

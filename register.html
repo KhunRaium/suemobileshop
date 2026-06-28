@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow p-4">
+            <h3 class="mb-3 text-center">အကောင့်အသစ်ဖွင့်ရန်</h3>
+            <form method="POST">
+                <div class="mb-3"><label class="form-label">Username</label><input type="text" name="username" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label">Email</label><input type="email" name="email" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label">Password</label><input type="password" name="password" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label">ဆက်သွယ်ရန် ဖုန်းနံပါတ်</label><input type="text" name="phone" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label">ပို့ဆောင်ရမည့် လိပ်စာ</label><textarea name="address" class="form-control" rows="2" required></textarea></div>
+                <button type="submit" class="btn btn-success w-100">Register ပြုလုပ်မည်</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

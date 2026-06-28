@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow p-4">
+            <h3 class="text-primary mb-3">🛠️ ဖုန်းပြင်ဆင်ခွင့် တောင်းခံလွှာ</h3>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">ဖုန်းအမျိုးအစား / Model</label>
+                    <input type="text" name="phone_model" class="form-control" placeholder="ဥပမာ - Samsung S23 Ultra" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">ဘာကြောင့်ပျက်သည်/ ဖြစ်ပွားသော ပြဿနာ (Reason for issue)</label>
+                    <textarea name="issue_description" class="form-control" rows="4" placeholder="ဥပမာ - ရေဝင်သွားလို့ စခရင်မပွင့်တော့ပါ၊ မှန်ကွဲသွားလို့ လဲချင်ပါတယ် စသည်ဖြင့်..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-danger w-100">ဖောင်တင်သွင်းမည်</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
